@@ -1,0 +1,71 @@
+================================================================================
+THIRD-PARTY OPEN SOURCE LICENSES & COPYRIGHT NOTICES
+FOR NVDAJP JTALK MULTI-DIALECT ENGLISH & TAGLISH PHONOLOGY ENGINE
+================================================================================
+
+Multi-Dialect English (en-AU, en-SG, en-IE, en-NZ, en-GB, en-US) & Taglish (tl-PH)
+Pure JTalk Phonological Rules & Prosody Integration:
+Copyright (C) 2026 Shinji Sakiyama <shinjisakiyama@gmail.com>
+Licensed under the GNU General Public License v2.0 or later (GPL-2.0-or-later).
+
+--------------------------------------------------------------------------------
+1. Google Research / WikiPron Phonological Data & Rules
+   (https://github.com/CUNY-CL/wikipron)
+--------------------------------------------------------------------------------
+Copyright (c) 2019-2026 Kyle Gorman, Lucas F.E. Ashby, Andrew Goyzueta,
+Aditya Malik, Sean Robertson, Chong Tsui, Google LLC, and Contributors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Lexical pronunciation data extracted from Wiktionary is licensed under the
+Creative Commons Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0):
+    https://creativecommons.org/licenses/by-sa/3.0/
+
+--------------------------------------------------------------------------------
+2. The CMU Pronouncing Dictionary (CMUdict)
+   (http://www.speech.cs.cmu.edu/cgi-bin/cmudict)
+--------------------------------------------------------------------------------
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+    The contents of this file are deemed to be source code.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+3. Open JTalk / MeCab / NAIST-JDIC / nvdajp_jtalk
+--------------------------------------------------------------------------------
+Copyright (C) 2006-2026 NV Access Limited
+Copyright (C) 2010-2026 Takuya Nishimoto (nishimotz.com)
+Copyright (C) 2013 Masamitsu Misono (043.jp)
+See COPYING-libopenjtalk.txt, COPYING-libmecab.txt, and COPYING-HTS_engine_API.txt
+for full license terms.
