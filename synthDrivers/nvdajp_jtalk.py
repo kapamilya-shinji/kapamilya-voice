@@ -6,6 +6,9 @@
 #
 # Copyright (C) 2013 Masamitsu Misono (043.jp)
 # Copyright (C) 2010-2021 Takuya Nishimoto (nishimotz.com)
+# Modified and extended for Kapamilya Voice (Multi-Engine, Unicode Router,
+# 7-Dialect English & Taglish) by Shinji Sakiyama (2026).
+# Independent project; not affiliated with NVDA Japanese Team.
 # Released under GPL 2
 
 from synthDriverHandler import SynthDriver as BaseSynthDriver, VoiceInfo

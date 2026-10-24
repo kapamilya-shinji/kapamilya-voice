@@ -1,6 +1,7 @@
 # A part of NonVisual Desktop Access (NVDA)
 # speech engine nvdajp_jtalk
 # Copyright (C) 2010-2014 Takuya Nishimoto (nishimotz.com)
+# Modified and extended for Kapamilya Voice by Shinji Sakiyama (2026) under GPL v2.
 
 import sys
 from glob import glob
@@ -9,7 +10,7 @@ import shutil
 from pathlib import Path
 
 
-jtalk_dir = Path(__file__).parent
+jtalk_dir = Path(__file__).resolve().parent
 if hasattr(sys, "frozen"):
 	d = Path.cwd() / "synthDrivers" / "jtalk"
 	if d.is_dir():
@@ -21,9 +22,11 @@ try:
 
 	if globalVars.appArgs.configPath:
 		configDir = Path(globalVars.appArgs.configPath)
-		d = Path(globalVars.appArgs.configPath) / "addons" / "nvdajp_jtalk" / "synthDrivers" / "jtalk"
-		if d.is_dir():
-			jtalk_dir = d
+		for _addon_name in ("kapamilyaVoice", "nvdajp_jtalk"):
+			d = Path(globalVars.appArgs.configPath) / "addons" / _addon_name / "synthDrivers" / "jtalk"
+			if d.is_dir():
+				jtalk_dir = d
+				break
 except Exception:
 	pass
 

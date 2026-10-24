@@ -2,6 +2,7 @@
 # A part of NonVisual Desktop Access (NVDA)
 # speech engine nvdajp_jtalk
 # Copyright (C) 2010-2019 Takuya Nishimoto (nishimotz.com)
+# Modified and extended for Kapamilya Voice by Shinji Sakiyama (2026) under GPL v2.
 
 from logHandler import log
 from typing import Any, cast
