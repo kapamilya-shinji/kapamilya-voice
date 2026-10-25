@@ -1,8 +1,12 @@
-﻿image: alpine:latest
+image: alpine:latest
+
 stages:
-  - verify
+  - release
+
 verify_addon:
-  stage: verify
+  stage: release
   script:
     - test -s dist/kapamilyaVoice-2026.10.22.nvda-addon
     - ls -lh dist/kapamilyaVoice-2026.10.22.nvda-addon
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
