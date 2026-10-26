@@ -135,15 +135,18 @@ JAPANESE_ROMANIZED_WORDS: dict[str, tuple[str, str]] = {
 }
 
 # ==============================================================================
-# 2. Taglish (Philippine English + Tagalog) & CHR Sacred Covenant Lexicon
+# 2. Taglish (Philippine English + Tagalog) & Bantay ng Dangal Sacred Covenant Lexicon
 # ==============================================================================
-# Always-active core Tagalog & CHR terms across all dialects:
+# Always-active core Tagalog & Bantay ng Dangal terms across all dialects:
 CORE_TAGLISH_LEXICON: dict[str, tuple[str, str]] = {
 	"kapamilya": ("カパミリャ", "3/4"),
 	"bayanihan": ("バヤニハン", "3/5"),
 	"magna": ("マグナ", "1/3"),
 	"carta": ("カルタ", "1/3"),
 	"serena": ("セレナ", "2/3"),
+	"bantay": ("バンタイ", "1/4"),
+	"dangal": ("ダンガル", "1/4"),
+	"dignidad": ("ディグニダッド", "4/6"),
 	"mabuhay": ("マブーハイ", "2/5"),
 	"salamat": ("サラマット", "2/5"),
 	"maraming": ("マラミング", "2/5"),
@@ -1018,7 +1021,7 @@ def resolve_word_for_jtalk(
 	if not word or not any("a" <= c <= "z" for c in word):
 		return None
 
-	# Always resolve core Taglish / CHR Sacred Covenant words even in bep mode
+	# Always resolve core Taglish / Bantay ng Dangal Sacred Covenant words even in bep mode
 	if word in CORE_TAGLISH_LEXICON:
 		kana, acc = CORE_TAGLISH_LEXICON[word]
 		return kana, kana_speech_safe(kana), acc
