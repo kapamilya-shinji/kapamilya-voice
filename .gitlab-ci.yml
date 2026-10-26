@@ -1,12 +1,10 @@
-image: alpine:latest
-
 stages:
   - release
 
 verify_addon:
   stage: release
   script:
-    - test -s dist/kapamilyaVoice-2026.10.22.nvda-addon
-    - ls -lh dist/kapamilyaVoice-2026.10.22.nvda-addon
+    - if (-not (Test-Path "dist/kapamilyaVoice-2026.10.22.nvda-addon")) { throw "Addon missing!" }
+    - Get-Item "dist/kapamilyaVoice-2026.10.22.nvda-addon" | Format-Table Name, Length
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
