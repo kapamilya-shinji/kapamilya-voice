@@ -53,7 +53,8 @@ import uuid
 from xml.sax.saxutils import escape
 
 ENGINE_MODES: tuple[tuple[str, str], ...] = (
-	("jtalk", "ピュア JTalk (日本語＋Google音韻7地域英語・タグリッシュ)"),
+	("kokoro", "Kokoro-82M Studio Neural (ja/en/es) ＋ フィリピン語群カスタムG2P (Tagalog/Cebuano) [標準]"),
+	("jtalk", "ピュア JTalk (日本語＋Google音韻8地域英語・タグリッシュ・セブアノ語)"),
 	("natural", "Natural Voice (日本語 七海/圭太 ＋ 7地域英語・タグリッシュ＋多言語 Neural)"),
 	("natural_en", "JTalk (日本語) ＋ Natural Voice (英語・タグリッシュ・外国語 Neural)"),
 	("onecore", "Windows OneCore (日本語 Haruka/Ayumi/Ichiro ＋ 豪/英/米 OneCore)"),
@@ -77,6 +78,7 @@ NATURAL_VOICE_MAP_EN: dict[str, str] = {
 	"en-gb": "en-GB-SoniaNeural",
 	"en-us": "en-US-AriaNeural",
 	"tl-ph": "fil-PH-BlessicaNeural",
+	"ceb-ph": "fil-PH-BlessicaNeural",
 	"cmudict": "en-US-AriaNeural",
 	"bep": "en-AU-NatashaNeural",
 }
@@ -106,6 +108,7 @@ NATURAL_VOICE_MAP_LANG: dict[str, str] = {
 	"de": "de-DE-KatjaNeural",
 	"tl": "fil-PH-BlessicaNeural",
 	"fil": "fil-PH-BlessicaNeural",
+	"ceb": "fil-PH-BlessicaNeural",
 }
 
 ONECORE_VOICE_PREFS_JA: dict[str, list[str]] = {
@@ -123,6 +126,7 @@ ONECORE_VOICE_PREFS_EN: dict[str, list[str]] = {
 	"en-gb": ["Hazel", "George", "Susan", "Catherine", "Zira"],
 	"en-us": ["Zira", "David", "Mark", "Catherine", "Hazel"],
 	"tl-ph": ["Zira", "Catherine", "David", "Hazel"],
+	"ceb-ph": ["Zira", "Catherine", "David", "Hazel"],
 	"cmudict": ["Zira", "David", "Mark"],
 	"bep": ["Catherine", "Zira", "David"],
 }
@@ -135,6 +139,8 @@ ESPEAK_VOICE_MAP: dict[str, str] = {
 	"en-gb": "en-GB-x-rp",
 	"en-us": "en-US",
 	"tl-ph": "en-US",
+	"ceb-ph": "en-US",
+	"ceb": "en-US",
 	"cmudict": "en-US",
 	"bep": "en",
 	"zh": "cmn",
@@ -217,6 +223,55 @@ def _has_japanese_kana(text: str) -> bool:
 	return False
 
 
+
+_CEBUANO_CORE_WORDS = frozenset({
+	"maayong", "buntag", "udto", "gabii", "daghang", "kaayo", "unsa", "unsay",
+	"ngano", "kanus-a", "kinsa", "giunsa", "dili", "walay", "naa", "ania",
+	"kini", "kana", "kadto", "nako", "imong", "atong", "akong", "ug", "nga",
+	"apan", "aron", "bisan", "tungod", "gyud", "gayud", "pod", "pud", "diay",
+	"palihog", "panimalay", "karon", "ugma", "gahapon", "kanunay", "pinulongan",
+	"bisaya", "cebuano", "binisaya", "sugbo", "amping", "mabuhi",
+})
+
+_TAGALOG_CORE_WORDS = frozenset({
+	"ang", "mga", "nang", "opo", "po", "ko", "mo", "ako", "ikaw", "siya",
+	"kami", "tayo", "kayo", "sila", "ito", "iyan", "iyon", "ano", "sino",
+	"saan", "kailan", "bakit", "paano", "hindi", "huwag", "wala", "meron",
+	"mayroon", "pwede", "kailangan", "dapat", "gusto", "mahal", "salamat",
+	"maraming", "mabuhay", "ingat", "magandang", "umaga", "tanghali", "hapon",
+	"gabi", "araw", "bahay", "tahanan", "pamilya", "kapamilya", "bayanihan",
+	"maligayang", "pagdating", "hanggang", "muli", "narito", "nandito",
+})
+
+
+def is_cebuano_text(text: str) -> bool:
+	words = re.findall(r"[A-Za-z\u00C0-\u024F']+(?:-[A-Za-z\u00C0-\u024F']+)?", text.lower())
+	score = sum(2 if w in ("ug", "nga", "dili", "unsa", "maayong", "daghang", "gyud", "palihog", "cebuano", "bisaya") else 1 for w in words if w in _CEBUANO_CORE_WORDS)
+	return score >= 2
+
+
+def is_tagalog_text(text: str) -> bool:
+	words = re.findall(r"[A-Za-z\u00C0-\u024F']+(?:-[A-Za-z\u00C0-\u024F']+)?", text.lower())
+	score = sum(1 for w in words if w in _TAGALOG_CORE_WORDS)
+	return score >= 2
+
+
+def apply_philippine_austronesian_g2p(text: str, lang_code: str = "tl") -> str:
+	"""Custom Philippine Austronesian G2P (Tagalog fil-PH & Cebuano ceb-PH):
+	Normalizes particle abbreviations ('mga' -> 'manga', 'ng' -> 'nang', Cebuano 'ug' -> 'oog', 'gyud' -> 'gyood')
+	and preserves glottal stops (impit/paiwa) across hyphenated vowels.
+	"""
+	s = re.sub(r"\bmga\b", "manga", text, flags=re.IGNORECASE)
+	s = re.sub(r"\bng\b", "nang", s, flags=re.IGNORECASE)
+	if lang_code.startswith("ceb") or is_cebuano_text(s):
+		s = re.sub(r"\bug\b", "oog", s, flags=re.IGNORECASE)
+		s = re.sub(r"\bgyud\b", "gyood", s, flags=re.IGNORECASE)
+		s = re.sub(r"\bpud\b", "pood", s, flags=re.IGNORECASE)
+		s = re.sub(r"\bmaayong\b", "ma-ah-yong", s, flags=re.IGNORECASE)
+	s = re.sub(r"([A-Za-z])-([aeiouAEIOU])", r"\1' \2", s)
+	return s
+
+
 def detect_segment_language(seg_text: str, hint_lang: str = "ja") -> str:
 	"""Detect language of a segment using Unicode blocks and Chinese/Japanese heuristics.
 	Returns language code: 'ja', 'en', 'zh-cn', 'zh-tw', 'ko', 'ru', 'ar', 'hi', 'th', 'he', 'el', 'vi', etc.
@@ -224,7 +279,7 @@ def detect_segment_language(seg_text: str, hint_lang: str = "ja") -> str:
 	hl = (hint_lang or "ja").lower().replace("_", "-")
 	if hl.startswith("zh"):
 		return "zh-tw" if ("tw" in hl or "hk" in hl or "hant" in hl) else "zh-cn"
-	if hl.startswith(("ko", "ru", "ar", "hi", "th", "he", "el", "vi", "es", "fr", "de", "tl", "fil")):
+	if hl.startswith(("ko", "ru", "ar", "hi", "th", "he", "el", "vi", "es", "fr", "de", "tl", "fil", "ceb")):
 		return hl.split("-")[0]
 
 	has_kana = False
@@ -291,6 +346,10 @@ def detect_segment_language(seg_text: str, hint_lang: str = "ja") -> str:
 			return "zh-cn"
 		return "ja"
 	if has_latin:
+		if is_cebuano_text(seg_text):
+			return "ceb"
+		if is_tagalog_text(seg_text):
+			return "tl"
 		return "en"
 	return "ja"
 

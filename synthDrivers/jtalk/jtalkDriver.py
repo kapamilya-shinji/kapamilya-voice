@@ -62,6 +62,7 @@ from .multi_engine_bridge import (
 	synthesize_natural_voice_pcm,
 	synthesize_onecore_pcm,
 	warmup_natural_voice_ws,
+	apply_philippine_austronesian_g2p,
 )
 
 DEBUG = False
@@ -314,6 +315,8 @@ def _jtalk_speak(msg: str, index: int | None = None, prop: Any = None, lang: str
 			target_backend = "jtalk"
 			if is_unicode_foreign and active_router != "off":
 				target_backend = active_router
+			elif active_engine == "kokoro":
+				target_backend = "natural"
 			elif active_engine in ("natural", "onecore", "espeak"):
 				target_backend = active_engine
 			elif active_engine == "natural_en" and is_non_jp:
@@ -333,6 +336,8 @@ def _jtalk_speak(msg: str, index: int | None = None, prop: Any = None, lang: str
 						seg_text = re.sub(r"\bbayanihan\b", "Bah-yah-nee-hahn", seg_text, flags=re.IGNORECASE)
 						seg_text = re.sub(r"\bmabuhay\b", "Mah-boo-high", seg_text, flags=re.IGNORECASE)
 				try:
+					if seg_lang in ("tl", "fil", "ceb") or eng_dic_mode.lower() in ("tl-ph", "ceb-ph"):
+						seg_text = apply_philippine_austronesian_g2p(seg_text, seg_lang)
 					if target_backend == "natural":
 						if seg_lang.startswith("ja"):
 							v_short = NATURAL_VOICE_MAP_JA.get(voice_id, "ja-JP-NanamiNeural")
@@ -687,7 +692,7 @@ def get_engine_mode() -> str:
 def set_engine_mode(mode: str) -> None:
 	global engine_mode
 	engine_mode = normalize_engine_mode(mode)
-	if engine_mode in ("natural", "natural_en"):
+	if engine_mode in ("kokoro", "natural", "natural_en"):
 		warmup_natural_voice_ws()
 
 

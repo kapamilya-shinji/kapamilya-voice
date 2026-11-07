@@ -4,7 +4,7 @@ stages:
 verify_addon:
   stage: release
   script:
-    - if (-not (Test-Path "dist/kapamilyaVoice-2026.10.22.nvda-addon")) { throw "Addon missing!" }
-    - Get-Item "dist/kapamilyaVoice-2026.10.22.nvda-addon" | Format-Table Name, Length
+    - if (-not (Test-Path "dist/kapamilyaVoice-5.3.0.nvda-addon")) { throw "Addon missing!" }
+    - Get-Item "dist/kapamilyaVoice-5.3.0.nvda-addon" | Format-Table Name, Length
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

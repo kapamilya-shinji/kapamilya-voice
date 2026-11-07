@@ -38,7 +38,8 @@ ENG_DIC_MODES: tuple[tuple[str, str], ...] = (
 	("en-NZ", "ニュージーランド英語 (New Zealand English - Google WikiPron)"),
 	("en-GB", "英国英語 (British English RP - Google WikiPron)"),
 	("en-US", "米国英語 (American English - CMUdict / WikiPron)"),
-	("tl-PH", "タグリッシュ / フィリピン英語・タガログ語 (Taglish - Google WikiPron)"),
+	("tl-PH", "タグリッシュ / フィリピン英語・タガログ語 (Taglish & Custom Philippine G2P)"),
+	("ceb-PH", "セブアノ語 / ビサヤ語・タグリッシュ (Cebuano / Bisaya - Custom Philippine Austronesian G2P)"),
 	("cmudict", "JTalk 英語発音辞書 (CMUdict カタカナモード)"),
 	("bep", "JTalk 標準カタカナ英語 (bep-eng.dic)"),
 )
@@ -1063,7 +1064,7 @@ def resolve_word_for_jtalk(
 
 	# 5. If not in CMUdict, run English / Taglish G2P rule engine (never fall back to Japanese romaji!)
 	if not phonemes:
-		phonemes = g2p_english_arpabet(word, is_taglish=(mode == "tl-PH"))
+		phonemes = g2p_english_arpabet(word, is_taglish=(mode in ("tl-PH", "ceb-PH")))
 
 	if not phonemes:
 		return None
