@@ -25,3 +25,7 @@
    - 1-keystroke instant switching across main NVDA synthesizers (`JTalk`, `Windows OneCore`, `SAPI5`, `eSpeak-NG`).
 4. **7-Dialect Native English & Taglish Phonological Engine (`NVDA+Shift+E` & `NVDA+Ctrl+Shift+E`)**:
    - Dialect-accurate phonological conversion and pitch-accent modeling for Philippine English & Taglish (`tl-PH`), Australian (`en-AU`), Singaporean (`en-SG`), Irish (`en-IE`), New Zealand (`en-NZ`), British (`en-GB`), and American (`en-US`) English.
+
+## About the name "Kapamilya"
+
+"Kapamilya" here is the personal brand of Shinji Sakiyama, named for his family (kapamilya = family). This project is not affiliated with ABS-CBN Corporation or any of its services. All Kapamilya-branded software in this repository is authored by Shinji Sakiyama.
